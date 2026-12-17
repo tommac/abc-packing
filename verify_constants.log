@@ -1,0 +1,8 @@
+Bounds from integer and rational arithmetic
+Integral lower bound, rounded down: 163238518 / 10^9
+Rate upper bound, rounded up: 105712485 / 10^9
+Gain lower bound, rounded down: 57526034 / 10^9
+Certified: packing base < 0.69463 and abc threshold > 6.7873
+Certified: limiting prime-set rate at zero excess > 15.8
+With the one-row bound: packing base < 0.69442 and abc threshold > 6.7883
+Certified: Gaussian comparison constants for 1 <= p <= 1.98

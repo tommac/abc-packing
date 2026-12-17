@@ -1,0 +1,8 @@
+{
+  "checks": [
+    {
+      "run": "verify_constants.py",
+      "timeout_seconds": 60
+    }
+  ]
+}
