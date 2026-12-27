@@ -1,0 +1,1156 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=1in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\gain}{\mathcal B}
+\newcommand{\rate}{\mathcal R}
+\title[Cross-polytope packings and exceptional abc triples]{Cross-polytope packings and exceptional
+\texorpdfstring{$abc$}{abc} triples}
+\author{Tom Maciejewski}
+\date{}
+\hypersetup{pdfauthor={Tom Maciejewski},pdftitle={Cross-polytope packings and exceptional abc triples}}
+\subjclass[2020]{11D75, 52C17, 94B65}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(306,-71){\makebox[0pt][c]{\href{https://certxiv.org/abs/certxiv:2612.00193v1}{%
+    \normalfont\bfseries\normalsize Published in certXiv.org\enspace
+    \normalfont\normalsize certxiv:2612.00193v1}}}}
+\begin{abstract}
+We obtain an upper bound of $0.69463$ for the limit superior of
+the $n$th root of the translative packing density of the
+$n$-dimensional cross-polytope. Consequently, infinitely many
+coprime positive triples $a+b=c$ satisfy
+\[
+ \log\frac{c}{\rad(abc)}
+ >6.7873\,\frac{\sqrt{\log c}}{\log\log c}.
+\]
+Using a recent spherical kernel improves the packing bound
+to $0.69442$ and raises $6.7873$ to $6.7883$.
+For all sufficiently large $X$, the number of triples with
+$c\le X$ and $\rad(abc)<c$ is at least
+$\exp(6.7883\sqrt{\log X}/\log\log X)$. We also prescribe
+how much of the gain comes from a small ratio $a/c$ and how
+much from divisibility of $a$ by a power of two.
+For each sufficiently large $X$, either the counting constant
+reaches $15.8$ or at least $\exp(\eta\sqrt{\log X}/\log\log X)$
+triples have excess above $\eta\sqrt{\log X}$, for a fixed $\eta>0$.
+We determine the exact exponential rate for summing the underlying
+determinant estimate over all prime sets.
+The packing argument applies spherical linear programming to finitely many
+projections of a Hilbert space embedding of the distance. The
+remaining Gram matrix contributes with a favorable sign. For
+$1\le p<2$ a Gaussian choice improves both Rankin's bound and
+the classical Kabatiansky--Levenshtein comparison for
+translative $\ell_p$ packings. For $1\le p\le1.98$ the
+moving-subspace version also improves the comparison obtained
+from the Euclidean packing base $\sqrt{e/(2\pi)}$.
+At $p=1$, a quantile construction with ten Legendre polynomials
+gives the stated constants.
+\end{abstract}
+\maketitle
+
+\section{Results and context}
+
+Write $\rad(m)=\prod_{p\mid m}p$ for positive integers $m$, and
+use natural logarithms. For $L>1$ put $W(L)=\sqrt L/\log L$.
+An $abc$ triple consists here of positive integers with $a+b=c$
+and $\gcd(a,b)=1$. Its excess is $D(a,b,c)=\log(c/\rad(abc))$.
+The $abc$ conjecture asserts that $D(a,b,c)\le\varepsilon\log c+
+O_\varepsilon(1)$ for every $\varepsilon>0$. Our results concern
+how large positive excesses can be.
+
+\begin{theorem}\label{abc}
+Let $K_0=6.7873$. For every fixed $0\le\kappa<K_0$ and all
+sufficiently large $L$, there are at least
+\[
+ \exp\big((K_0-\kappa)W(L)\big)
+\]
+distinct $abc$ triples with $c\le e^L$ and
+$D(a,b,c)>\kappa W(L)$. Put $a_0=\exp(1.057526/2)$,
+$y=a_0\sqrt L$ and $U=\sum_{2<p\le y}\log p+\kappa W(L)$,
+where the sum is over primes. For any $0\le Y\le U$ one can
+simultaneously require, with a common $m$,
+\[
+ p\mid bc\ \Longrightarrow\ p\le y,\qquad
+ a/c<e^{-Y},\qquad 2^m\mid a,\quad
+ m=1+\left\lceil (U-Y)/\log2\right\rceil .
+\]
+There are infinitely many $abc$ triples with
+$D(a,b,c)>K_0 W(\log c)$.
+\end{theorem}
+
+Taking $Y=0$ forces $m\log2\sim a_0\sqrt L$. Taking $Y=U$
+gives coprime smooth numbers $b<c$ with relative gap below
+$\exp(-U)$, with the same lower bound for the count.
+
+Stewart and Tijdeman \cite{ST} established the scale $W(\log c)$
+for constants below $4$. Van Frankenhuysen \cite{vF} obtained
+$6.068$, and Bright \cite[Theorem 3.1]{Bright} obtained $6.56338\ldots$
+from Rankin's bound for the shortest vector in the $\ell_1$ norm.
+For ordinary hits, $D>0$, Dahmen \cite[Theorem 3]{Dahmen}
+obtained a count of at least $\exp(L^{1/2-\epsilon})$ for
+$c\le e^L$ and large $L$. On page 9 of the October 2006
+preprint he asks whether
+the factor $L^\epsilon$ lost from $\sqrt L$ in the exponent
+can be replaced by a power of $\log L$. Theorem~\ref{abc}
+gives the first power. Theorem~\ref{dichotomy} gives a stronger
+alternative by double counting over prime sets. In fact the scale already follows from
+the counting argument below using the trivial density bound,
+as we explain after the proof.
+
+We use Dahmen's counting idea and Bright's congruence lattice,
+including the extra coordinate, which we rescale to control $a/c$.
+A bound for general translative packings lets us count many short
+vectors by coloring the lattice. The gain in Theorem~\ref{abc}
+comes from the following geometric estimate.
+
+Let $B_p^n=\{x\in\R^n:\sum_i|x_i|^p\le1\}$. Write $\Delta_p(n)$
+for the supremum of upper densities of packings by translates
+of $B_p^n$, and write
+$\gamma_p=\limsup_{n\to\infty} n^{-1}\log\Delta_p(n)$.
+The centers need not form a lattice. All copies have the same
+orientation. Fejes T\'oth, Fodor and V\'igh \cite{FFV} treat the
+broader problem in which rotations of the cross-polytope are allowed.
+
+\begin{theorem}\label{cross}
+The translative packing exponent satisfies
+\[
+ \gamma_1 <\log 2-1.057526,\qquad
+ \limsup_{n\to\infty}\Delta_1(n)^{1/n}<0.69463 .
+\]
+For translates of an $n$-simplex the corresponding limit superior
+of the $n$th root of the density is less than $0.347315$.
+\end{theorem}
+
+For $1\le p\le2$ and $0<s<1$ define
+\begin{align*}
+ b(p)&=\log(2\Gamma(1+1/p))+\frac{1+\log p}{p},&
+ \rho(s)&=\frac{(1-s^2)^{-1/2}-1}{2},\\
+ \rate(s)&=(1+\rho(s))\log(1+\rho(s))-\rho(s)\log\rho(s).
+\end{align*}
+The volume formula and Stirling's estimate give
+$\log\vol(n^{1/p}B_p^n)=n b(p)+o(n)$.
+
+\begin{theorem}\label{gauss}
+For $1\le p\le2$,
+\[
+ \gamma_p\le b(p)-b(2)+
+ \inf_{0<s<1}\left\{
+ \rate(s)+\frac1p\log\left(
+ \frac{\Gamma((p+1)/2)}{\sqrt{\pi}}\left(1-\frac{ps}2\right)\right)
+ \right\}.
+\]
+For every $1\le p<2$ this is strictly below both bounds
+\emph{(3.1)} and \emph{(3.3)} of Sah, Sawhney, Stoner and Zhao
+\cite{SSSZ}, after conversion to natural logarithms.
+\end{theorem}
+
+Rankin's inequality \cite{Rankin} gives an exponential base
+of approximately $0.74284$ at $p=1$. Sah et al.\ \cite[\S3.2]{SSSZ}
+contrast this bound with one obtained by inclusion from the
+Kabatiansky--Levenshtein Euclidean bound \cite{KL}. Their
+superball theorem uses a coordinate transformation for $p\ge2$.
+Our argument for $p<2$ uses the negative type of $|x-y|^p$
+\cite{Schoenberg}. We use the spectral form of the spherical
+linear programming method \cite{DGS,BN} and products of
+spherical kernels as in \cite{BBL}. The point of the projection
+argument below is that the dimension of the unprojected part
+of the embedding incurs no code rate. Section~\ref{sec:abc}
+derives Theorem~\ref{abc} directly from Theorem~\ref{cross}.
+
+\section{A spherical polynomial with a positive remainder}
+\label{sec:sphere}
+
+For a finite list of unit vectors in $\R^n$ let $S$ be its Gram
+matrix. We use $g[S]$ for entrywise evaluation, $J$ for the
+all-ones matrix, and $\circ$ for entrywise multiplication. The
+order $\succeq$ is the positive semidefinite order. Products
+under $\circ$ preserve positive semidefiniteness by the Schur
+product theorem.
+
+\begin{lemma}\label{poly}
+Fix $s\in(0,1)$. For all sufficiently large $n$ there are a
+real polynomial $g_n$ and a number $\lambda_n$ such that
+$\liminf\lambda_n\ge s$ and
+\begin{align*}
+ g_n(t)&\ge0\quad(-1\le t\le1),&
+ \log g_n(1)&\le n\rate(s)+o(n),\\
+ g_n[S]&\succeq J,&
+ (S-\lambda_n J)\circ g_n[S]&\succeq0
+\end{align*}
+for every such Gram matrix $S$.
+\end{lemma}
+
+\begin{proof}
+We give the spectral argument to specify the positivity needed
+later. For $n\ge3$ use the zonal Gegenbauer polynomials $P_j$
+on $S^{n-1}$, with $P_j(1)=1$. Let
+\[
+ d_j=\binom{n+j-1}{j}-\binom{n+j-3}{j-2},
+ \qquad Q_j=\sqrt{d_j}P_j
+\]
+with negative lower binomial index interpreted as zero.
+By the spherical harmonic addition theorem
+\cite[preprint, (2.8)]{DX}, $P_j[S]\succeq0$
+and the $Q_j$ are orthonormal for the distribution of a
+coordinate of a uniformly distributed point on $S^{n-1}$.
+The three-term recurrence is
+\[
+ tQ_j=a_jQ_{j+1}+a_{j-1}Q_{j-1},\qquad
+ a_j=\sqrt{\frac{(j+1)(j+n-2)}{(2j+n)(2j+n-2)}},
+\]
+where the lower term is omitted at $j=0$.
+These normalizations agree with the spherical spectral method
+of \cite[\S3.3]{BN}.
+
+Set $k=\lfloor n\rho(s)\rfloor$. Compress multiplication by
+$t$ to degrees $0,\ldots,k$. Its symmetric tridiagonal matrix
+has a positive unit eigenvector $(v_0,\ldots,v_k)$ at the
+largest eigenvalue $\lambda_n$. Testing on a unit vector
+constant on the last $\lfloor\sqrt n\rfloor$ indices and zero
+elsewhere gives
+\[
+ \liminf_n\lambda_n\ge
+ \frac{2\sqrt{\rho(s)(1+\rho(s))}}{1+2\rho(s)}=s ,
+\]
+since the off-diagonal entries on that block converge uniformly
+to half the displayed fraction. Put $q=\sum_{j=0}^k v_j Q_j$.
+The recurrence gives $(t-\lambda_n)q(t)=a_kv_k Q_{k+1}(t)$.
+Thus $g_n=q^2$ is pointwise nonnegative and
+$(S-\lambda_n J)\circ g_n[S]$ is positive semidefinite.
+
+For clarity, choose orthonormal real spherical harmonics
+$Y_{j,l}$ for probability measure on the sphere. The addition
+theorem writes $q(\ip{x}{y})=\ip{U(x)}{U(y)}$ with components
+$U_{j,l}=(v_j/\sqrt{d_j})^{1/2}Y_{j,l}$. The feature vector
+$U(x)\otimes U(x)$ has inner product one with the fixed
+diagonal tensor whose diagonal entries are $v_j/\sqrt{d_j}$
+repeated $d_j$ times. Indeed $\sum_lY_{j,l}(x)^2=d_j$.
+This tensor has norm one, so removing its projection gives
+$g_n[S]-J\succeq0$. Finally Cauchy--Schwarz gives
+$g_n(1)\le\sum_{j\le k}d_j\le\binom{n+k}{k}$. Stirling's
+formula yields the claimed exponential rate.
+\end{proof}
+
+\section{Projection of the distance and a packing inequality}
+\label{sec:projection}
+
+Let $X$ have density $f$ on $\R$, with $\E|\log f(X)|<\infty$
+and $\E|X|^p<\infty$. Write $h(f)=-\E\log f(X)$.
+Let $V:\R\to\mathcal H$ be a centered map into a real Hilbert
+space such that
+\[
+ \E V(X)=0,\qquad \norm{V(x)-V(y)}^2=|x-y|^p.
+\]
+For $p<2$ one may take the map $x\mapsto(\cos(tx)-1,\sin(tx))$
+in $L^2((0,\infty),t^{-1-p}\dd t;\R^2)$, normalize and subtract
+its mean. The squared distance is a positive finite multiple of
+$|x-y|^p$ by scaling. For $p=2$ take $V(x)=x-\E X$.
+With $Y$ an independent copy of $X$ put
+\[
+ C=\E\norm{V(X)}^2=\tfrac12\E|X-Y|^p.
+\]
+
+\begin{proposition}\label{projection}
+For a fixed finite orthonormal system $e_1,\ldots,e_m$ in
+$\mathcal H$, put $w_j=\E|\ip{V(X)}{e_j}|^2>0$.
+For $0<s_j<1$ define $D=C-\sum_{j=1}^m s_j w_j$. Then
+\begin{equation}\label{pack}
+ \gamma_p\le b(p)-h(f)+\frac1p\log(2^{1-p}D)
+                 +\sum_{j=1}^m\rate(s_j).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Bessel's inequality gives $D>0$. For a small fixed $\delta>0$
+take a bounded measurable set $A_n\subset\R^n$ on which each of
+the sample averages of
+\[
+ -\log f(x),\qquad \norm{V(x)}^2,\qquad
+ |\ip{V(x)}{e_j}|^2\quad(1\le j\le m)
+\]
+is within $\delta$ of its mean. The law of large numbers permits
+this with product probability at least $1/2$ for large $n$,
+by intersecting with a sufficiently large box. Therefore
+$\vol A_n\ge\tfrac12 e^{n(h(f)-\delta)}$.
+
+Fix $\epsilon>0$. Let $x^1,\ldots,x^M\in A_n$ have pairwise
+$\ell_p$ distances at least $(2n(D+\epsilon))^{1/p}$.
+Let $T$ be the Gram matrix of the vectors
+$n^{-1/2}(V(x^a_1),\ldots,V(x^a_n))$ in $\mathcal H^n$.
+For each $j$, form the real $n$-vectors of their coordinates
+along $e_j$. The squared lengths are $w_j+O(\delta)$.
+Normalize these vectors individually to obtain the Gram
+matrix $S_j$ of unit vectors. Orthogonal decomposition gives
+\[
+ T=\sum_j w_j S_j+R+E,\qquad R\succeq0,\qquad
+ \max_{a,b}|E_{ab}|\le m\delta .
+\]
+Indeed $R$ is the Gram matrix of the orthogonal remainders,
+and the products of the original lengths lie between $w_j-\delta$
+and $w_j+\delta$ if $\delta<\min_j w_j$. Also
+$T_{ab}\le C+\delta-D-\epsilon$ for $a\ne b$.
+
+Use Lemma~\ref{poly} for each $s_j$, denoting the resulting
+objects by $g_{j,n}$ and $\lambda_{j,n}$. Write
+\[
+ G=\mathop{\bigcirc}_{j=1}^m g_{j,n}[S_j],\qquad
+ B=R+\sum_j w_j(S_j-\lambda_{j,n}J).
+\]
+Here the large circle denotes the entrywise product. For
+an empty projection system take $G=J$, with all conditions
+on individual projections vacuous.
+Expanding the factors as $J$ plus a positive semidefinite
+matrix shows $G\succeq J$. Every entry of $G$ is nonnegative.
+The Schur product theorem gives $B\circ G\succeq0$, including
+the term $R\circ G$. For sufficiently small $\delta$ and
+then sufficiently large $n$ we have $B_{ab}\le-\epsilon/2$
+off the diagonal. Its diagonal is bounded above by a constant
+$C'$ independent of $n$ and $M$. Summing all entries gives
+\[
+ 0\le\sum_{a,b}B_{ab}G_{ab}
+ \le(C'+\epsilon/2)M\prod_j g_{j,n}(1)-(\epsilon/2)M^2.
+\]
+Consequently $\log M\le n\sum_j\rate(s_j)+o(n)$.
+
+For any packing by translates of the $\ell_p$ ball of radius
+$(2n(D+\epsilon))^{1/p}/2$, each translate of $A_n$ contains
+at most this many centers. Averaging over translations in
+large cubes gives an upper center density of $M_{\max}/\vol A_n$,
+where $M_{\max}$ is the maximal cardinality just bounded.
+The boundary contribution vanishes for each fixed $n$ since
+$A_n$ is bounded. Multiplying by the ball volume, taking
+normalized logarithms and then sending $\delta,\epsilon$ to
+zero proves \eqref{pack}.
+\end{proof}
+
+\section{The cross-polytope estimate}
+\label{sec:cross}
+
+At $p=1$ the embedding has a useful realization by indicators.
+Take a smooth increasing quantile $Q:(0,1)\to\R$ with
+$Q'(u)$ comparable to $1/(u(1-u))$, and let $F=Q^{-1}$. Put
+\[
+ V(x)(t)={\bf1}_{x\ge t}-(1-F(t))\in L^2(\R,\dd t).
+\]
+The squared distance is $|x-y|$. Let
+$U$ be uniform on $(0,1)$ so that $X=Q(U)$. With $A(u)=u(1-u)$,
+\begin{equation}\label{quant}
+ C=\int_0^1 A(u)Q'(u)\dd u,\qquad
+ h(f)=\int_0^1\log Q'(u)\dd u.
+\end{equation}
+The first formula integrates the variance of the indicator.
+By the derivative bounds, $X$ has exponential tails,
+$f(Q(u))=1/Q'(u)$ and all
+integrability assumptions hold. With no projections the choice
+$Q'=1/A$ gives the logistic law, $C=1$ and $h(f)=2$.
+It already gives $\gamma_1\le\log 2-1$. This is related to the
+entropy extremum with fixed second L-moment \cite{Hosking}.
+The projections below improve this elementary estimate.
+
+\begin{proposition}\label{quantile}
+Let $b_1,\ldots,b_m$ be orthonormal mean-zero real polynomials
+on $[0,1]$ for Lebesgue measure. Put
+\[
+ B_j(u)=\int_u^1 b_j(v)\dd v,\qquad
+ P(u)=\sum_{j=1}^m s_j\frac{B_j(u)^2}{A(u)},\qquad
+ 1>s_1\ge\cdots\ge s_m>0.
+\]
+Then
+\begin{equation}\label{gain}
+ \gamma_1\le\log 2-1-\gain,\qquad
+ \gain=\int_0^1-\log(1-P(u))\dd u-\sum_j\rate(s_j).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Bessel's inequality for $\mathbf1_{v\ge u}-(1-u)$ gives
+$\sum_j B_j(u)^2\le A(u)$. Thus $0\le P(u)\le s_1<1$.
+Choose $Q(1/2)=0$ and
+\[
+ Q'(u)=\frac{1}{A(u)(1-P(u))}.
+\]
+This defines a bijection onto $\R$. In $L^2(\R,\dd t)$ put
+$z_j=\E[b_j(U)V(Q(U))]$. Then $z_j(t)=B_j(F(t))$, hence
+$\norm{z_j}^2=\int_0^1B_j(u)^2Q'(u)\dd u$.
+These vectors are linearly independent, since any linear
+dependence of the continuous $B_j$ can be differentiated.
+Apply Gram--Schmidt in order to obtain $e_1,\ldots,e_m$,
+and let $w_j$ be as in Proposition~\ref{projection}.
+For each $k$ we have
+\[
+ \sum_{j\le k}w_j
+ \ \ge\ \sum_{j\le k}\sum_{i\le k}|\ip{z_i}{e_j}|^2
+ \ =\ \sum_{i\le k}\norm{z_i}^2.
+\]
+The inequality applies Bessel in the $U$ variable to the
+functions $\ip{V(Q(U))}{e_j}$. The equality uses the equality
+of the first $k$ spans. In particular $w_j>0$ since
+$\ip{z_j}{e_j}\ne0$. Summation by parts with the decreasing
+weights $s_j$ gives
+\[
+ C-\sum_j s_j w_j\le
+ \int_0^1 A(u)(1-P(u))Q'(u)\dd u=1 .
+\]
+Now $h(f)=2+\int_0^1-\log(1-P(u))\dd u$ by \eqref{quant}.
+Using $b(1)=1+\log2$ in \eqref{pack} proves \eqref{gain}.
+\end{proof}
+
+\subsection{A rational certificate}
+Write $L_j(u)$ for the shifted Legendre polynomial
+\[
+ L_j(u)=\sum_{i=0}^j(-1)^{j-i}\binom ji\binom{j+i}i u^i .
+\]
+For $1\le j\le10$ let $R_j=L_j$ except for the rotation
+\[
+ R_1=L_1-L_3/29,\qquad R_3=L_3+3L_1/203 .
+\]
+Then $b_j=R_j/\norm{R_j}_2$ are orthonormal, since
+$\int_0^1L_iL_j=\delta_{ij}/(2j+1)$ and
+$3/(3\cdot203)=1/(7\cdot29)$. Writing $R_j=\sum_i c_{ji}L_i$
+and using $(A L_i')'=-i(i+1)L_i$ gives
+\[
+ \frac{B_j(u)^2}{A(u)}
+ =\frac{A(u)}{\sum_i c_{ji}^2/(2i+1)}
+   \left(\sum_i\frac{c_{ji}L_i'(u)}{i(i+1)}\right)^2 .
+\]
+Choose rational $x_j$ by
+\[
+ 10^5(x_1,\ldots,x_{10})=
+ (13982,2644,1047,548,333,222,158,117,90,71).
+\]
+Set $s_j=2x_j/(1+x_j^2)$, so $\rho(s_j)=x_j^2/(1-x_j^2)$.
+The certificate uses the bounds
+\begin{align}
+ \int_0^1-\log(1-P)\dd u
+ &\ge\sum_{k=1}^{12}\frac1k\int_0^1 P(u)^k\dd u
+ >0.163238518,\label{cert1}\\
+ \sum_j\rate(s_j)
+ &=\sum_j\left(\log\frac1{1-x_j^2}
+        +2\rho(s_j)\log\frac1{x_j}\right)<0.105712485 .\label{cert2}
+\end{align}
+For \eqref{cert1}, integrate each monomial $u^i$ as $1/(i+1)$.
+For \eqref{cert2}, factor each logarithm argument into powers
+of two and a number $y\in[1,2]$. With $v=(y-1)/(y+1)$ use
+\[
+ \log y\le 2\sum_{r=0}^{15}\frac{v^{2r+1}}{2r+1}
+                  +\frac{2v^{33}}{33(1-v^2)}.
+\]
+All comparisons use rationals. The accompanying
+\texttt{verify\_constants.py} implements these operations.
+In particular $\gain>0.057526$. The first sixteen terms of
+the exponential series at $1.057526$ give
+\begin{equation}\label{numbers}
+ 2\exp(-1.057526)<0.69463,\qquad
+ 4\exp(1.057526/2)>6.7873 .
+\end{equation}
+This proves the cross-polytope assertion of Theorem~\ref{cross}.
+
+\subsection{Simplices}
+By affine invariance take the simplex
+$\{x_i\ge0,\ \sum_i x_i\le1\}$. Two distinct centers in a
+translative packing have difference $z$ with
+$\norm z_1+|\sum_i z_i|\ge2$, by the description of the
+difference body. Lift each center $x$ to all points
+$(x,\sum_i x_i+2k)$, $k\in\Z$. Differences with unequal
+vertical indices have $\ell_1$ norm at least $2$ by the
+triangle inequality, and the same holds for equal indices.
+These points pack $B_1^{n+1}$. In a cube of side $T$ each
+center in the base cube contributes $T/2+O(1)$ lifts.
+Using $\vol B_1^{n+1}=2^{n+1}/(n+1)!$ and simplex volume
+$1/n!$ gives a simplex density at most
+$(n+1)2^{-n}\Delta_1(n+1)$. This proves the remaining assertion.
+For the relation between these two packing problems see also
+Schildkraut \cite[Remark 1.3]{Schildkraut}.
+
+\section{Counting exceptional triples}
+\label{sec:abc}
+
+The counting step uses an upper bound on translative packing
+density in place of a shortest-vector estimate.
+
+\begin{lemma}\label{short}
+For a full-rank lattice $\Lambda\subset\R^d$ and $R>0$,
+\[
+ \#\{v\in\Lambda:\norm v_1\le R\}
+ \ \ge\ \frac{R^d}{d!\det(\Lambda)\Delta_1(d)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let the left side be $N$. Join distinct lattice points whose
+distance is at most $R$ in the $\ell_1$ norm. Every vertex has
+degree $N-1$, so a greedy coloring of an enumeration uses at
+most $N$ colors. Some color has upper center density at least
+$1/(N\det\Lambda)$, by taking a subsequence of growing cubes.
+Its translates of $(R/2)B_1^d$ pack, proving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{abc}]
+Write $a_0=\exp(1.057526/2)$, $q_0=2/a_0^2$, and
+$y=a_0\sqrt L$. List the odd primes up to $y$ as
+$p_1,\ldots,p_n$ and put $\theta_*=\sum_i\log p_i$.
+By the prime number theorem and partial summation,
+\begin{equation}\label{pnt}
+ n\sim 2a_0 W(L),\qquad
+ \theta_*=n(\log y-1+o(1)),\qquad
+ \sum_i\log\log p_i=n(\log\log y+o(1)).
+\end{equation}
+Indeed $n\log y-\theta_*=\int_2^y\pi_*(t)\dd t/t\sim n$
+for the odd-prime counting function $\pi_*$. The analogous
+integral with an additional divisor $\log t$ is $o(n)$.
+
+For fixed $0\le \kappa\le K_0$, use $U,Y,m$ as in the
+statement and put $T=2Le^Y$.
+Use the sublattice of $\Z^n$ defined by
+$\prod_i p_i^{u_i}\equiv1\bmod 2^m$, interpreting negative
+powers by inversion. Its index is at most $2^{m-1}$, the
+order of the unit group modulo $2^m$. Rescale the last
+coordinate of Bright's lattice \cite[\S2.4]{Bright} to give
+\[
+ (u_1\log p_1,\ldots,u_n\log p_n,\ T(\sum_i u_i\log p_i+k n^3))
+ \qquad (k\in\Z)
+\]
+where $u$ runs over this sublattice. The dimension is $d=n+1$.
+The determinant is bounded by $T n^3 2^{m-1}\prod_i\log p_i$.
+Uniformly in $Y$, $\log T+(m-1)\log 2=U+O(\log L)$.
+Let $N$ count its vectors of $\ell_1$ norm at most $2L$.
+Theorem~\ref{cross} gives $\Delta_1(d)\le q_0^d$ for large $d$.
+Lemma~\ref{short}, Stirling's formula and \eqref{pnt} imply
+\begin{align*}
+ \log N
+ &\ge d\log(2L)-\log(d!)-d\log q_0
+       -3\log n-\log T-(m-1)\log 2-\sum_i\log\log p_i\\
+ &= n\left(\log\frac{2L}{q_0 n y\log y}+2+o(1)\right)
+       -\kappa W(L)\\
+ &= (4a_0-\kappa+o(1))W(L).
+\end{align*}
+The last equality uses $n\log y\sim y$ and $q_0y^2=2L$.
+
+Since $T\ge1$ and $n^3>2L$ for large $L$, the norm is at least
+$|k|n^3$ by the triangle inequality. Thus $k=0$ on all
+counted vectors. For each nonzero vector take the reduced
+fraction $\prod_i p_i^{u_i}$ or its reciprocal, denoting
+the larger by $A/B$. The norm equals
+\[
+ \log A+\log B+T\log(A/B)\ \ge\ 2\log A.
+\]
+Hence $A\le e^L$ and $\log(A/B)\le 2L/T=e^{-Y}$. Put
+$(a,b,c)=(A-B,B,A)$. Then $2^m\mid a$ and
+$a/c=1-B/A<\log(A/B)\le e^{-Y}$. Consequently
+\[
+ \rad(abc)\le 2(a/2^m)\exp(\theta_*)
+          < c\exp(-\kappa W(L)).
+\]
+Unique factorization gives exactly two vectors, opposite in
+sign, per resulting ordered triple. Thus at least $(N-1)/2$
+triples occur. Since $4a_0>K_0$ by \eqref{numbers}, this proves
+the multiplicity estimate and, taking $\kappa=K_0$, gives
+triples of unbounded height. Finally $W$ is increasing for
+arguments greater than $e^2$, and
+$\log c>Y+m\log2\ge U$ forces $\log c\to\infty$.
+This proves the strict inequality at
+the stated constant.
+\end{proof}
+
+More generally, any eventual upper bound $\Delta_1(d)\le q^d$
+gives the same counting argument with $a_0=\sqrt{2/q}$
+and any $K_0<4a_0$. In particular $q=1$ gives all constants
+below $4\sqrt2$ using only elementary packing.
+
+\section{Varying the prime set}
+\label{sec:variable}
+
+The preceding construction uses an initial segment of the primes.
+Varying the set gives a stronger alternative. A triple may recur
+because it uses only a small part of the chosen set. Each unused
+prime then increases its excess. We quantify both outcomes.
+For $\kappa\ge0$ write $\mathcal T(L,\kappa)$ for the set of triples with $c\le e^L$
+and $D>\kappa W(L)$.
+
+\begin{theorem}\label{dichotomy}
+There is a constant $\eta>0$ such that for every sufficiently large
+$L$ at least one of the following holds.
+\begin{enumerate}
+\item There are at least $\exp(15.8W(L))$ triples in
+$\mathcal T(L,0)$.
+\item There are at least $\exp(\eta W(L))$ triples with $c\le e^L$
+and $D>\eta\sqrt L$.
+\end{enumerate}
+For some absolute $C>0$, setting $w_L=C/\log L$, we have
+\[
+ \sum_{\mathcal T(L,0)}
+ \exp\!\left(\min\{w_L D,15.8W(L)\}\right)
+ >\exp((15.8+\eta)W(L)).
+\]
+These conclusions use only the classical bound of Theorem~\ref{cross}.
+\end{theorem}
+
+In particular the first conclusion holds eventually if
+$D=o(\sqrt{\log c})$ as an upper bound on all hits.
+This additional hypothesis is stronger than the usual $abc$
+bound and follows from the upper half of the refinement of
+Robert, Stewart and Tenenbaum \cite[Conjecture A, (1.5)]{RST}.
+Their predicted scale is $\sqrt{\log c/\log\log c}$ for hits,
+whereas the unconditional existence result here has
+$\log\log c$ outside the square root.
+The weighted estimate has an exponent tending to zero, but it does
+not by itself imply the same estimate for the unweighted count.
+
+\begin{proof}
+Write $a_0=\exp(1.057526/2)$ and $q_0=2/a_0^2$.
+For a step function $f:(0,\infty)\to[0,1]$ supported on a compact
+interval $[l,r]\subset(0,\infty)$, put
+\begin{align*}
+ A&=\int f(t)\dd t>0,\qquad
+ B=A(1+\log(a_0^2/A))-\int f(t)\log t\dd t,\\
+ J&=\int [-f(t)\log f(t)-(1-f(t))\log(1-f(t))]\dd t,
+\end{align*}
+where $0\log0=0$. On each step $I$, choose a fraction $f|_I$
+of the primes with $p/\sqrt L\in I$, rounding the count down.
+By the prime number theorem and Stirling's formula there are
+$\exp((2J+o(1))W(L))$ different sets $S$, each with
+$n=(2A+o(1))W(L)$ elements. Refining the step partition if
+necessary, for any fixed $\delta>0$ we have uniformly
+\[
+ \left|\sum_{p\in S}\log(p/\sqrt L)
+              -2W(L)\int f(t)\log t\dd t\right|\le\delta W(L).
+\]
+Indeed one can make the oscillation of $\log t$ on each step
+arbitrarily small before taking the limit.
+
+Use the construction of Section~\ref{sec:abc} on $S$ with $Y=0$
+and $U=\sum_{p\in S}\log p+\kappa W(L)$. Before excluding the
+zero vector the logarithm of the count is at least
+\begin{align*}
+ &n\left(1+\log\frac{2L}{q_0 n\log\sqrt L}\right)
+       -\sum_{p\in S}\log p-\kappa W(L)+o(W(L))\\
+ &\hspace{20mm}\ge (2B-\kappa-\delta+o(1))W(L),
+\end{align*}
+since $\sum_{p\in S}\log\log p=n\log\log\sqrt L+o(n)$
+and $n\log\sqrt L\sim A\sqrt L$.
+If $2B>\kappa$ and $\delta$ is small, each set thus gives
+at least $\exp((2B-\kappa-2\delta)W(L))$ distinct triples.
+Count incidences of sets with triples.
+
+For any one triple let $S_0$ be the primes dividing $bc$.
+Every contributing $S$ contains $S_0$, and
+\[
+ D-\kappa W(L)>\sum_{p\in S\setminus S_0}\log p .
+\]
+For a constant $C>0$ to be chosen, put $w_L=C/\log L$.
+Summing over all possible added primes with weight $p^{-w_L}$
+shows that the multiplicity of this triple is at most
+\[
+ \exp\big(w_L(D-\kappa W(L))\big)
+ \prod_{l\sqrt L\le p\le r\sqrt L}(1+p^{-w_L}).
+\]
+The logarithm of the product is at most
+$(2(r-l)e^{-C/2}+o(1))W(L)$ by the prime number theorem.
+The multiplicity is also bounded by the number of sets.
+Therefore for any $\delta>0$ sufficiently small and all
+sufficiently large fixed $C$, we have
+\begin{align}
+ \liminf_{L\to\infty}\frac1{W(L)}
+ \log\sum_{\mathcal T(L,\kappa)}
+ \exp\!\left(\min\{w_L(D-\kappa W(L)),2JW(L)\}\right)
+ \ge 2B+2J-\kappa-3\delta .\label{weighted}
+\end{align}
+Indeed the count of incidences loses at most $2\delta$ in the
+rate, and the prime product costs at most $\delta$ for large $C$.
+
+It remains to choose a profile. For $0<x<\pi$ put $\beta=\pi/x$,
+$u=a_0\sqrt{\sin x/x}$ and
+\[
+ f(t)=\frac{1}{1+(t/u)^\beta}.
+\]
+Compact truncation followed by step approximation preserves all
+strict inequalities in $A,B,J$, since the tails of the three
+integrands are integrable. Euler's beta integral gives
+$\int_0^\infty z^{s-1}/(1+z^\beta)\dd z=x/\sin(sx)$
+for $0<s<\beta$. Evaluation and differentiation at $s=1$ give
+\[
+ A=a_0\sqrt{x/\sin x},\qquad
+ B=A(1+x\cot x),\qquad J=\beta A(1-x\cot x).
+\]
+For the last identity the entropy integrand is
+$\log(1+(t/u)^{-\beta})+\beta f(t)\log(t/u)$, and the first
+term integrates to $\beta A$ by parts.
+
+Let $x_*$ be the unique root of $\sin x+x\cos x=0$ in
+$(\pi/2,\pi)$. At $x=x_*$ we have $B=0$ and
+\[
+ 2J=4\pi a_0(1+x_*^2)^{1/4}/x_*>15.8.
+\]
+For instance $x_*<2.029$ by the alternating sine and cosine
+series, $a_0>1.6968$ by \eqref{numbers}, and $\pi>3.14159$.
+The displayed expression is decreasing as a function of $x_*$.
+Choose $x$ just below $x_*$ and then approximate the profile
+so that $B>0$ and $2J>15.8$. Reducing the cap in \eqref{weighted}
+to $15.8W(L)$ loses at most $2J-15.8$ in the rate.
+Taking $\kappa=0$, $3\delta<B$ and then $C$ sufficiently large
+gives a capped sum exceeding $\exp((15.8+B)W(L))$ eventually.
+Choose $0<\eta<B/(1+C)$. If both alternatives failed, splitting
+the sum at $D=\eta\sqrt L$ would bound it above by
+$\exp((15.8+C\eta)W(L))+\exp((15.8+\eta)W(L))$, a contradiction.
+\end{proof}
+
+\subsection{The exact rate for the determinant estimate}
+The profile used above has an extremal interpretation. It gives
+the best possible rate for the following sum over \emph{all}
+finite prime sets. For $S$ a finite set of odd primes, $n=|S|$,
+put
+\[
+ F_L(S)=e^{-\kappa W(L)}
+ \frac{(a_0^2 L)^n}{n!\prod_{p\in S}(p\log p)} .
+\]
+This is the leading expression in the lower count before we
+identify triples from different sets. In fact for $n^3>2L$
+the extra lattice coordinate at $Y=0$ changes this expression
+by a factor of order $n^{-4}$ in the lower bound of
+Lemma~\ref{short}, using $q_0^{n+1}$ for the packing estimate.
+For general $S$ we study $F_L$ as a numerical expression in its
+own right.
+
+\begin{theorem}\label{extremal}
+For $0\le\kappa<4a_0$ let $x\in(0,x_*]$ be the unique solution of
+\[
+ 2A(1+x\cot x)=\kappa,\qquad
+ A=a_0\sqrt{x/\sin x},\qquad \beta=\pi/x .
+\]
+Put $\Phi(\kappa)=\beta(4A-\kappa)$. Then
+\[
+ \lim_{L\to\infty}\frac{\log\#\{S:F_L(S)\ge1\}}{W(L)}
+ =
+ \lim_{L\to\infty}\frac{\log\sum_{S:F_L(S)\ge1}F_L(S)}{W(L)}
+ =\Phi(\kappa).
+\]
+At $\kappa=4a_0$ both limits are zero. For $\kappa>4a_0$
+no such sets exist for large $L$.
+For every $0<b<\Phi(\kappa)$, the conclusion of
+Theorem~\ref{dichotomy} holds with $\mathcal T(L,\kappa)$
+in place of $\mathcal T(L,0)$, $b$ in place of $15.8$ and
+$D-\kappa W(L)$ in place of $D$, allowing $C,\eta$ to depend on
+$b,\kappa$.
+\end{theorem}
+
+\begin{proof}
+With $y=x\cot x$, the sign of the derivative of $2A(1+y)$
+is that of $1+2y-3y^2-2x^2$. This is negative for $x\ge1$
+since the quadratic in $y$ is at most $4/3$.
+For $0<x<1$ use $1-y=\int_0^x t\sin t\dd t/\sin x\le 2x^2/5$
+and $y\le1$ to bound $(1-y)(1+3y)\le8x^2/5$.
+The endpoint values are $4a_0$ in the limit at zero and $0$
+at $x_*$. This proves existence and uniqueness.
+
+At the stated profile $2J=\Phi(\kappa)$. For $x'$ just below
+$x$ the corresponding profile satisfies $2B>\kappa$ and $2J>b$.
+Both inequalities survive compact step approximation.
+The uniform estimate on the chosen sets in the previous proof,
+or Stirling applied directly to $F_L$, gives
+$\log F_L(S)\ge(2B-\kappa-2\delta)W(L)>0$.
+The number of sets gives the lower limit at least $b$.
+The capped estimate \eqref{weighted}, now with cap $bW(L)$,
+gives the assertion on triples by the same splitting argument.
+Let $b$ increase to $\Phi(\kappa)$.
+
+For the upper bound take \emph{any} $\beta>1$, put
+$x=\pi/\beta$, $u=a_0\sqrt{\sin x/x}$ and
+$z=u\sqrt L\log\sqrt L$. The elementary symmetric sum expansion
+and $\sum v_n^\beta\le(\sum v_n)^\beta$ for $v_n\ge0$ give
+\begin{align*}
+ \sum_{S:F_L(S)\ge1}F_L(S)
+ &\le \sum_S F_L(S)^\beta\\
+ &\le \exp\!\left(-\beta\kappa W(L)+\frac{\beta a_0^2L}{z}\right)
+       \prod_{p>2}\left(1+\left(\frac{z}{p\log p}\right)^\beta\right).
+\end{align*}
+Indeed the factor depending only on $n$ after inserting $z$
+is $((a_0^2 L/z)^n/n!)^\beta$, and the sum of all products of
+the individual prime weights is the Euler product.
+
+The logarithm of the product divided by $2W(L)$ tends to
+\[
+ \int_0^\infty\log(1+(u/t)^\beta)\dd t=\beta A .
+\]
+On compact intervals in $t=p/\sqrt L$ bounded away from zero
+this follows by the prime number theorem. For $t\ge R>1$,
+dyadic summation and $\pi(v)\ll v/\log v$ give a normalized
+tail $O_\beta(R^{1-\beta})$. The primes below $L^{1/4}$
+contribute $O_\beta(L^{1/4}\log L)$ before normalization.
+For the remaining primes with $t\le l<1$, the summand is
+$O_\beta(1+|\log t|)$, giving a normalized contribution
+$O_\beta(l(1+|\log l|))$ by the same dyadic estimate.
+The integral was evaluated in the previous proof.
+
+Since $a_0^2/u=A$, the resulting upper rate is
+$\beta(4A-\kappa)$. This proves both limits upon taking the
+specified $\beta$. If $\kappa>4a_0$, a sufficiently large
+fixed $\beta$ makes the upper rate negative, so even the
+unrestricted sum of powers is less than one for large $L$.
+
+At $\kappa=4a_0$, the same upper rate tends to zero as
+$\beta\to\infty$, since $A=a_0+O(\beta^{-2})$.
+For existence at the endpoint take all odd primes up to
+$y=a_0\sqrt L$, and write $t=\log y$, $t_0=\log\sqrt L$.
+The prime number theorem with classical remainder and partial
+summation, as in \cite[\S2.5]{Bright}, give
+\begin{align*}
+ n&=\frac yt(1+t^{-1}+2t^{-2}+O(t^{-3})),&
+ \sum_{p\in S}\log p&=y+O(y/t^3),\\
+ \sum_{p\in S}\log\log p&=n\log t-y/t^2+O(y/t^3).
+\end{align*}
+Stirling's formula now gives
+\[
+ \log F_L(S)+4a_0 W(L)
+ =2y/t+3y/t^2+O(y/t^3)
+ =4a_0 W(L)+(3-2\log a_0)y/t_0^2+O(y/t_0^3).
+\]
+Since $3-2\log a_0>0$ this gives a qualifying set.
+\end{proof}
+
+In fact for fixed $0\le\kappa<4a_0$ the moment of order $q\ge0$
+has the following transition. Write $A(x)=a_0\sqrt{x/\sin x}$.
+\[
+ \lim_{L\to\infty}\frac1{W(L)}
+ \log\sum_{F_L(S)\ge1} F_L(S)^q
+ =
+ \begin{cases}
+ \Phi(\kappa),& 0\le q\le\beta,\\
+ q(4A(\pi/q)-\kappa),&q>\beta.
+ \end{cases}
+\]
+For the first range use $1\le F_L^q\le F_L^\beta$ on the
+qualifying sets. For the second, use the product bound at $q$
+and the matching profile at $x'=\pi/q<x$. Its sets qualify
+since $2B>\kappa$. Their limiting lower rate after approximation
+is $2J+q(2B-\kappa)=q(4A(x')-\kappa)$.
+
+The profile also describes a typical qualifying set for
+$0\le\kappa<4a_0$. Give all such sets equal probability.
+For each bounded continuous test function $g$ supported on a
+compact subinterval of $(0,\infty)$,
+\[
+ \frac{1}{2W(L)}\sum_{p\in S}g(p/\sqrt L)
+ \ \longrightarrow\
+ \int_0^\infty \frac{g(t)}{1+(t/u)^\beta}\dd t
+ \quad\text{in probability},\qquad u=a_0\sqrt{\sin x/x}.
+\]
+Indeed, the normalized Euler product is the law of independent
+inclusions with probabilities $(1+(p\log p/z)^\beta)^{-1}$.
+Their sum over primes is finite at fixed $L$. Restricting the
+product bound to any event multiplies the upper bound by its
+probability under this law. The prime number theorem gives the
+displayed limit for the expectation under independent inclusions.
+For a fixed positive deviation, Hoeffding's inequality gives
+probability $\le 2e^{-c_g W(L)}$ for a positive constant depending
+also on the deviation, since only $O_g(W(L))$ bounded terms occur.
+The count in Theorem~\ref{extremal} absorbs the subexponential
+factor from the product bound, proving the claim.
+
+The two limits concern the determinant estimate. They give no
+upper bound on the actual number of hits or on their excess.
+For $\kappa=0$ the rate $\Phi(0)$ is about $15.807$.
+For instance, if the upper bound in \cite[Conjecture A]{RST}
+holds, the ordinary hit count has lower logarithmic rate at
+least $\Phi(0)$ on the scale $W(L)$.
+
+\section{The Gaussian bound for the full interval}
+\label{sec:gauss}
+
+\begin{proof}[Proof of Theorem~\ref{gauss}]
+Let $X,Y$ be independent standard normal variables. Use the
+embedding from Section~\ref{sec:projection} and take
+$z=\E[XV(X)]$. The distance identity gives
+\[
+ \norm z^2=-\tfrac12\E[XY|X-Y|^p]=\tfrac p2 C .
+\]
+Indeed $X+Y$ and $X-Y$ are independent of variance two, and
+$\E|X-Y|^{p+2}=2(p+1)\E|X-Y|^p$.
+With $e_1=z/\norm z$, Cauchy--Schwarz gives
+$w_1\ge\norm z^2$. Use this projection in \eqref{pack},
+together with
+\[
+ h(f)=b(2)=\tfrac12\log(2\pi e),\qquad
+ C=2^{p-1}\frac{\Gamma((p+1)/2)}{\sqrt\pi}.
+\]
+This proves the formula in the theorem. We verify the two strict
+comparisons separately below.
+\end{proof}
+
+\subsection{Comparison with the Euclidean estimate}
+
+Write $t=1/p$ and $B(t)=b(1/t)$. The Euclidean comparison
+\cite[(3.3)]{SSSZ}, in natural logarithms, is
+\[
+ B(t)-B(1/2)+\inf_{0<s<1}
+ \left\{\rate(s)+\tfrac12\log((1-s)/2)\right\}.
+\]
+The infimum can be restricted to $s\le1/2$. To check this,
+put $v=\sqrt{1-s^2}$ and note that
+$\rate'(s)=s\,\operatorname{arctanh}(v)/v^3$.
+The derivative of the expression in braces is nonnegative
+for $s\ge1/2$ exactly when $2x\ge\sinh x+\tanh x$ for
+$x=\operatorname{arctanh}(v)\in[0,\log(2+\sqrt3)]$.
+The derivative of $2x-\sinh x-\tanh x$ is
+$2-\cosh x-1/\cosh^2 x$. It is first nonnegative and then
+nonpositive, changing sign at $\cosh x=(1+\sqrt5)/2$.
+The endpoint values are $0$ and $2\log(2+\sqrt3)-3\sqrt3/2>0$.
+
+Log-convexity of $\Gamma$ between $1$ and $3/2$ gives
+\[
+ t\log\left(\frac{\Gamma((p+1)/2)}{\sqrt\pi}\right)
+ \le -(t-1/2)\log\pi-(1-t)\log 2.
+\]
+For $s\le1/2$ the derivative in $t$ of
+$t\log(1-s/(2t))$ is at most $1-\log 2$ for $t\ge1/2$,
+by substituting $0\le s/(2t)\le1/2$. The difference of the
+two expressions at the same $s$ is thus at most
+$(t-1/2)(1-\log\pi)<0$ for $p<2$. This gap is uniform in
+$s\le1/2$.
+
+\subsection{Comparison with Rankin}
+
+The bound \cite[(3.1)]{SSSZ} minimizes
+\[
+ B(t)-B(u)+(t-1)\log 2+(u-t)\log\frac{2-u}{1-u}
+\]
+over $1/2\le u\le(1+t)/3$. Our Gaussian estimate at $s=1/4$
+has $\rate(1/4)<0.085$, directly from the formula for $\rate$.
+Also $t\log(1-1/(8t))\le-1/8$. With the same gamma-function
+inequality, Rankin's expression minus our estimate is at least
+\[
+ 0.040+B(1/2)-B(u)+(t-1/2)\log\pi
+             +(u-t)\log\frac{2-u}{1-u}.
+\]
+The function $B$ is concave since
+$B''(u)=\sum_{k=1}^\infty(k+u)^{-2}-1/u<0$ by integral
+comparison. Also $B'(1/2)=2-\gamma_{\rm E}-\log 2<0.74$,
+where $\gamma_{\rm E}$ is Euler's constant.
+With $v=u-1/2$ and $w=t-1/2$ we have $0\le v\le w\le1/2$
+and $v\le1/6$. By convexity and the endpoint chord,
+$\log((2-u)/(1-u))\le\log 3+6v\log(4/3)$.
+The last displayed lower bound is therefore at least
+\[
+ 0.040+(\log 3-0.74)v+w\log(\pi/3)-6v(w-v)\log(4/3).
+\]
+This is affine in $w$. At $w=0$ it is positive, and at $w=1/2$
+it is bounded below by $0.062-0.51v+1.72v^2>0$.
+The comparison follows on the whole interval.
+
+\section{A refinement using a moving subspace}
+\label{sec:row}
+
+The bounds proved above use only scalar Gegenbauer polynomials.
+A recent construction gives a further improvement to the
+first projection in Section~\ref{sec:cross}. We state this
+separately to identify the external input. We use the
+one-row formula from Chapter~2 of \cite{OpenAI}. For related
+developments on the asymptotic spherical linear program see
+\cite{Salmon}.
+
+\begin{corollary}\label{row}
+Using the one-row construction, Theorem~\ref{cross} holds
+with $1.057829$, $0.69442$ and $0.34721$ in place of
+$1.057526$, $0.69463$ and $0.347315$, respectively.
+In Theorem~\ref{abc} one may simultaneously replace $K_0$
+by $6.7883$ and $1.057526$ by $1.057829$.
+\end{corollary}
+
+\begin{proof}
+Let $H(u)=(1+u)\log(1+u)-u\log u$. For $0<b<a$ write
+\[
+ \lambda(a,b)=\frac{2(a-b)(1+a+b)}{(1+2a)\sqrt{a(1+a)}} .
+\]
+We need the kernel underlying the bound for spherical codes.
+By \cite[Ch.~2, proof of Theorem 4.2, (61), (63), (72)--(73) and Lemma 5.2]{OpenAI}, taking
+degrees $\lfloor bn\rfloor,\lfloor an\rfloor$, there are
+rank-$d_n$ orthogonal projections $P_x$ on a space of
+dimension $D_n$ for $x\in S^{n-1}$, where
+$\log(D_n/d_n)=n(H(a)-H(b))+o(n)$, with the following property.
+For $K(x,y)=\operatorname{tr}(P_xP_y)$ the kernel
+$(\ip{x}{y}-\lambda_n)K(x,y)$ is positive semidefinite,
+where $\lambda_n\to\lambda(a,b)$. This is the Gram identity
+in \cite[Ch.~2, Proposition 4.1, (53)]{OpenAI}.
+
+Use $G(x,y)=D_n K(x,y)/d_n^2$. It has nonnegative entries
+since $K(x,y)=\norm{P_xP_y}_{\mathrm{HS}}^2$. It has diagonal
+$D_n/d_n$. Subtracting $1$ leaves a positive semidefinite
+kernel by projecting each $P_x$ off the identity in the
+Hilbert--Schmidt space. Thus this kernel has every property
+used in Proposition~\ref{projection}, with $\rate(s)$ replaced
+by $H(a)-H(b)$ whenever $\lambda(a,b)>s$.
+
+Use $a=20648/10^6$, $b=343/10^6$ and the first $s_1$
+from our certificate. Squaring gives $\lambda(a,b)>s_1$,
+and the logarithm bounds of Section~\ref{sec:cross} give
+$\rate(s_1)-H(a)+H(b)>0.0003035$. The other nine projections
+retain their original kernels. The gain now exceeds $0.057829$.
+Applying \eqref{gain} with the modified rate and repeating
+the proof in Section~\ref{sec:abc} proves the corollary.
+The script checks both sets of rational comparisons.
+\end{proof}
+
+\begin{corollary}\label{modern}
+For $1\le p\le 1.98$ we have
+\[
+ \gamma_p < b(p)-b(2)+\frac{1-\log(2\pi)}2 .
+\]
+\end{corollary}
+
+The right side comes from inscribing $n^{1/2} B_2^n$ in
+$n^{1/p} B_p^n$ and applying \cite[Ch.~2, Corollary~1.4]{OpenAI}.
+This comparison uses a stronger Euclidean bound than the one
+in \cite[(3.3)]{SSSZ}.
+
+\begin{proof}
+Use the Gaussian projection with the same one-row kernel,
+now taking $a=0.08$, $b=0.0033$ and $s=0.4873$.
+With $R=H(a)-H(b)$ the exact logarithm estimates give
+\begin{align*}
+ \lambda(a,b)&>s,\qquad
+ R+\tfrac12\log(\pi(1-s))-\tfrac12<0.00135,\\
+ \log(2/\pi)+\log(1-s)+s/(1-s)&<-0.169 .
+\end{align*}
+Write $t=1/p$, $w=t-1/2$ and $v=(p+1)/2$.
+Since $(\log\Gamma)''(v)=\sum_{j\ge0}(j+v)^{-2}\ge1/v\ge2/3$
+on $[1,3/2]$, the chord bound for $\log\Gamma(v)$ used above
+improves by at least $(v-1)(3/2-v)/3$. After multiplying by
+$t$ this saving is $(v-1)w/3$. The concave function
+$t\log(1-s/(2t))$ lies below its tangent at $1/2$.
+Consequently the Gaussian bound with rate $R$ minus the
+claimed right side is less than
+\[
+ 0.00135-0.169w-(v-1)w/3 .
+\]
+If $w\ge0.01$ the first two terms suffice. Otherwise
+$v-1>0.48$ and $w\ge 1/198$, proving strict negativity.
+\end{proof}
+
+\section*{Verification and scope}
+
+The script \texttt{python3 verify\_constants.py} checks the
+numerical certificates in Sections~\ref{sec:cross},
+\ref{sec:variable} and \ref{sec:row} using the Python standard library.
+The Lean file \texttt{Projection.lean} checks the finite
+matrix argument in Proposition~\ref{projection}.
+Given Gram decompositions of the residual and of the individual
+kernel certificates, \texttt{Packing.assemble} proves the
+product assertion for any finite number of projections.
+Given the resulting sign and diagonal bounds,
+\texttt{Packing.packing\_bound} proves the cardinality inequality.
+In \texttt{Incidence.lean}, \texttt{Incidence.capped} and
+\texttt{Incidence.split} check the finite double count and
+the alternative given bounds on rows, columns and weights.
+Both files are in the
+\href{https://github.com/tommac/abc-packing-lean/tree/ddeac4ec16bd1485cdaaa6b173718c95bd011818}{Lean supplement}.
+From its root, run \texttt{lake env lean} followed by each
+filename with Lean and Mathlib v4.35.0.
+
+The separate \texttt{metriccodes} package in that supplement
+uses Lean and Mathlib v4.32.0. Its \texttt{Weighted.lean} and
+\texttt{Product.lean} check the finite harmonic and product
+certificates using the spherical construction of \cite{OpenAI}.
+The density limits, prime estimates and application of the lattice
+count to the stated coefficients rely on the written arguments.
+
+\par\smallskip\noindent The \href{https://github.com/tommac/abc-packing/tree/f4044aff414f5835a5d81e14e2756e6baee0df9b}{verification repository} contains the reproducible checks at commit \texttt{f4044aff414f}.
+
+\begin{thebibliography}{99}
+\bibitem{BBL} C. Bachoc, Y. Ben-Haim and S. Litsyn,
+\emph{Bounds for codes in products of spaces, Grassmann, and Stiefel
+manifolds}, IEEE Trans. Inform. Theory 54 (2008), 1024--1035.
+\href{https://doi.org/10.1109/TIT.2007.915916}{DOI}.
+
+\bibitem{BN} A. Barg and D. Nogin, \emph{Spectral approach to
+linear programming bounds on codes}, Probl. Inf. Transm. 42
+(2006), 77--89.
+\href{https://doi.org/10.1134/S0032946006020025}{DOI}.
+
+\bibitem{Bright} C. Bright, \emph{A new lower bound in the
+$abc$ conjecture}, Canad. Math. Bull. 67 (2024), 369--378.
+\href{https://doi.org/10.4153/S0008439523000784}{DOI}.
+
+\bibitem{Dahmen} S. R. Dahmen, \emph{Lower bounds for numbers
+of ABC-hits}, J. Number Theory 128 (2008), 1864--1873.
+\href{https://doi.org/10.1016/j.jnt.2007.06.009}{DOI}.
+\href{https://www.math.leidenuniv.nl/~desmit/doc/abchits.pdf}{Preprint, October 5, 2006}.
+
+\bibitem{DX} F. Dai and Y. Xu, \emph{Spherical harmonics},
+in Approximation Theory and Harmonic Analysis on Spheres and
+Balls, Springer, 2013, 1--27.
+\href{https://doi.org/10.1007/978-1-4614-6660-4_1}{DOI}.
+\href{https://arxiv.org/abs/1304.2585}{arXiv:1304.2585}.
+
+\bibitem{DGS} P. Delsarte, J. M. Goethals and J. J. Seidel,
+\emph{Spherical codes and designs}, Geom. Dedicata 6 (1977),
+363--388. \href{https://doi.org/10.1007/BF03187604}{DOI}.
+
+\bibitem{FFV} G. Fejes T\'oth, F. Fodor and V. V\'igh,
+\emph{The packing density of the $n$-dimensional cross-polytope},
+2015. \href{https://arxiv.org/abs/1503.04571v1}{arXiv:1503.04571v1}.
+
+\bibitem{Hosking} J. R. M. Hosking, \emph{Distributions with
+maximum entropy subject to constraints on their L-moments
+or expected order statistics}, J. Statist. Plann. Inference
+137 (2007), 2870--2891.
+\href{https://doi.org/10.1016/j.jspi.2006.10.010}{DOI}.
+
+\bibitem{KL} G. A. Kabatiansky and V. I. Levenshtein,
+\emph{Bounds for packings on a sphere and in space},
+Problems Inform. Transmission 14 (1978), 1--17.
+
+\bibitem{OpenAI} OpenAI, \emph{Ten Advances in Mathematics
+and Theoretical Computer Science}, Chapter 2, Improved Bounds
+for Binary and Spherical Codes, version of August 6, 2026.
+\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Preprint}.
+
+\bibitem{Rankin} R. A. Rankin, \emph{On sums of powers of
+linear forms. III}, Nederl. Akad. Wetensch. Proc. 51 (1948),
+846--853.
+
+\bibitem{RST} O. Robert, C. L. Stewart and G. Tenenbaum,
+\emph{A refinement of the abc conjecture}, Bull. London Math. Soc.
+46 (2014), 1156--1166.
+\href{https://doi.org/10.1112/blms/bdu069}{DOI}.
+\href{https://hal.science/hal-01281526v1/file/abc.pdf}{Author manuscript}.
+
+\bibitem{SSSZ} A. Sah, M. Sawhney, D. Stoner and Y. Zhao,
+\emph{Exponential improvements for superball packing upper bounds},
+Adv. Math. 365 (2020), 107056.
+\href{https://doi.org/10.1016/j.aim.2020.107056}{DOI}.
+
+\bibitem{Salmon} A. Salmon, \emph{The rate of the Delsarte bound
+for binary codes and spheres}, 2026.
+\href{https://arxiv.org/abs/2610.21263}{arXiv:2610.21263}.
+
+\bibitem{Schildkraut} C. Schildkraut, \emph{Lower bounds for
+sphere packing in arbitrary norms}, 2025.
+\href{https://arxiv.org/abs/2406.07479v2}{arXiv:2406.07479v2}.
+
+\bibitem{Schoenberg} I. J. Schoenberg, \emph{Metric spaces
+and positive definite functions}, Trans. Amer. Math. Soc.
+44 (1938), 522--536.
+\href{https://doi.org/10.1090/S0002-9947-1938-1501980-0}{DOI}.
+
+\bibitem{ST} C. L. Stewart and R. Tijdeman, \emph{On the
+Oesterl\'e--Masser conjecture}, Monatsh. Math. 102 (1986),
+251--257. \href{https://doi.org/10.1007/BF01294603}{DOI}.
+
+\bibitem{vF} M. van Frankenhuysen, \emph{A lower bound in the
+$abc$ conjecture}, J. Number Theory 82 (2000), 91--95.
+\href{https://doi.org/10.1006/jnth.1999.2484}{DOI}.
+\end{thebibliography}
+\end{document}

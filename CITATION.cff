@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the article published in certXiv.org at https://certxiv.org/abs/certxiv:2612.00193v1."
+title: "Cross-polytope packings and exceptional abc triples"
+type: software
+authors:
+  - family-names: Maciejewski
+    given-names: Tom
+url: "https://certxiv.org/abs/certxiv:2612.00193v1"
+repository-code: "https://github.com/tommac/abc-packing"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Maciejewski
+      given-names: Tom
+  title: "Cross-polytope packings and exceptional abc triples"
+  journal: certXiv
+  year: 2026
+  url: "https://certxiv.org/abs/certxiv:2612.00193v1"
+  notes: "Published in certXiv.org, certxiv:2612.00193v1"
